@@ -34,6 +34,7 @@
 "5-hour limit: %@, resets in %@." = "5-hour limit: %@, resets in %@.";
 "claude not found" = "claude not found";
 "Could not read the output (are you signed in?)" = "Could not read the output (are you signed in?)";
+"claude is signed out: run `claude auth login`" = "claude is signed out: run `claude auth login`";
 "claude timed out" = "claude timed out";
 "claude could not be started" = "claude could not be started";
 

@@ -18,6 +18,15 @@ public enum UsageParser {
         return Snapshot(timestamp: now.timeIntervalSince1970, fiveHour: session, sevenDay: week)
     }
 
+    /// True when the output is the bare session-cost summary that `claude` prints for
+    /// `/usage` while signed out, instead of the limit lines:
+    ///
+    ///     Total cost:            $0.0000
+    ///     Usage:                 0 input, 0 output, 0 cache read, 0 cache write
+    public static func isSignedOutSummary(_ text: String) -> Bool {
+        text.contains("Total cost:") && !text.contains("Current week")
+    }
+
     private static func window(prefix: String, in text: String, now: Date) -> LimitWindow? {
         let pattern = #"(\d+(?:\.\d+)?)%\s*used.*?resets\s+([A-Za-z]{3})[a-z]*\s+(\d{1,2})\s+at\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)\s*\(([^)]+)\)"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return nil }
