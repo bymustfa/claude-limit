@@ -34,6 +34,7 @@
 "5-hour limit: %@, resets in %@." = "5 saatlik limit: %@, %@ sonra sıfırlanır.";
 "claude not found" = "claude bulunamadı";
 "Could not read the output (are you signed in?)" = "Çıktı okunamadı (giriş yapılmış mı?)";
+"claude is signed out: run `claude auth login`" = "claude oturumu kapalı: `claude auth login` çalıştır";
 "claude timed out" = "claude zaman aşımına uğradı";
 "claude could not be started" = "claude başlatılamadı";
 

@@ -27,6 +27,20 @@ final class UsageParserTests: XCTestCase {
         XCTAssertNil(UsageParser.parse("Not logged in", now: now))
     }
 
+    func testDetectsSignedOutSummary() {
+        let signedOut = """
+        Total cost:            $0.0000
+        Total duration (API):  0s
+        Total duration (wall): 2s
+        Total code changes:    0 lines added, 0 lines removed
+        Usage:                 0 input, 0 output, 0 cache read, 0 cache write
+        """
+        XCTAssertNil(UsageParser.parse(signedOut, now: now))
+        XCTAssertTrue(UsageParser.isSignedOutSummary(signedOut))
+        XCTAssertFalse(UsageParser.isSignedOutSummary(sample))
+        XCTAssertFalse(UsageParser.isSignedOutSummary("garbage"))
+    }
+
     func testSessionOptional() throws {
         let text = "Current week (all models): 10% used · resets Oct 31 at 11pm (Europe/Istanbul)"
         let snap = try XCTUnwrap(UsageParser.parse(text, now: now))

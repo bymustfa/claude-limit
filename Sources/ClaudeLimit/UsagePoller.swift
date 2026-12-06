@@ -4,6 +4,7 @@ import ClaudeLimitCore
 enum PollError: Error, Equatable {
     case claudeNotFound
     case unparsable
+    case signedOut
     case timeout
     case launchFailed
 
@@ -11,6 +12,7 @@ enum PollError: Error, Equatable {
         switch self {
         case .claudeNotFound: return String(localized: "claude not found")
         case .unparsable: return String(localized: "Could not read the output (are you signed in?)")
+        case .signedOut: return String(localized: "claude is signed out: run `claude auth login`")
         case .timeout: return String(localized: "claude timed out")
         case .launchFailed: return String(localized: "claude could not be started")
         }
@@ -66,7 +68,9 @@ final class ClaudeCLIUsageFetcher: UsageFetching, @unchecked Sendable {
         case .success(let text): output = text
         case .failure(let error): return .failure(error)
         }
-        guard let snapshot = UsageParser.parse(output, now: Date()) else { return .failure(.unparsable) }
+        guard let snapshot = UsageParser.parse(output, now: Date()) else {
+            return .failure(UsageParser.isSignedOutSummary(output) ? .signedOut : .unparsable)
+        }
         return .success(snapshot)
     }
 
