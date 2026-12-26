@@ -64,7 +64,7 @@ final class ClaudeCLIUsageFetcher: UsageFetching, @unchecked Sendable {
     private func run() -> Result<Snapshot, PollError> {
         guard let claude = claudePath() else { return .failure(.claudeNotFound) }
         let output: String
-        switch Self.runProcess(claude, ["-p", "/usage"], timeout: Self.fetchTimeout) {
+        switch Self.runProcess(claude, ["--no-session-persistence", "-p", "/usage"], timeout: Self.fetchTimeout) {
         case .success(let text): output = text
         case .failure(let error): return .failure(error)
         }

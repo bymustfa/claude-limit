@@ -26,7 +26,7 @@ bugün önde mi geride mi olduğunu tek bakışta görürsün.
 
 ## Nasıl çalışır
 
-Uygulama 10 dakikada bir `claude -p "/usage"` komutunu (resmî Claude Code CLI) çalıştırır, çıktıdan
+Uygulama 30 dakikada bir `claude -p "/usage"` komutunu (resmî Claude Code CLI) çalıştırır, çıktıdan
 haftalık ve oturum yüzdelerini okur ve yerel bir SQLite veritabanına kaydeder. Günler yerel saatle
 gece yarısı değişir; haftanın ilk ve son günü sıfırlanma saatine kadar olan farkı üstlenir. Claude
 Code yüzdeyi tam sayı olarak verdiği için değerler ±1 puan sapabilir.

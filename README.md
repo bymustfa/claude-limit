@@ -26,7 +26,7 @@ can see at a glance whether today you are ahead or behind.
 
 ## How it works
 
-Every 10 minutes the app runs `claude -p "/usage"` (the official Claude Code CLI), reads the
+Every 30 minutes the app runs `claude -p "/usage"` (the official Claude Code CLI), reads the
 weekly and session percentages from its output and stores them in a local SQLite database. Days
 change at local midnight; the first and last day of the week absorb the gap to the reset time.
 Claude Code reports whole percents, so values can be off by ±1.

@@ -44,8 +44,8 @@ final class SnapshotStore: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.reload() }
         }
-        // The limit is account-wide, so ask Claude itself every 10 minutes (and on launch / wake).
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { [weak self] _ in
+        // The limit is account-wide, so ask Claude itself every 30 minutes (and on launch / wake).
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { [weak self] _ in
             Task { @MainActor in await self?.poll() }
         }
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
