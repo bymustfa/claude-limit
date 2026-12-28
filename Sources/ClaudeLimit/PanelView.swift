@@ -28,7 +28,11 @@ struct PanelView: View {
         .padding(16)
         .frame(width: 380)
         // Reopening the panel starts at the current week again.
-        .onDisappear { store.showWeek(offset: 0); showHistory = false }
+        .onWindowVisibilityChange { isVisible in
+            guard !isVisible else { return }
+            store.showWeek(offset: 0)
+            showHistory = false
+        }
     }
 
     /// Week navigator, or the History title, with the toggle between the two on the right.

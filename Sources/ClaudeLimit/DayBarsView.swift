@@ -66,11 +66,14 @@ struct DayBarsView: View {
             }
         }
         .animation(.easeOut(duration: 0.15), value: hovered)
-        .onAppear {
-            visible = true
-            withAnimation(.spring(duration: 1.0, bounce: 0.25)) { appeared = true }
+        .onWindowVisibilityChange { isVisible in
+            visible = isVisible
+            if isVisible {
+                withAnimation(.spring(duration: 1.0, bounce: 0.25)) { appeared = true }
+            } else {
+                appeared = false
+            }
         }
-        .onDisappear { visible = false; appeared = false }
     }
 
     /// Labels sitting on the lines: the carried share goes on the far side of the daily share.
