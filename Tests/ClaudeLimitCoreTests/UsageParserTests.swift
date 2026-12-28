@@ -54,4 +54,18 @@ final class UsageParserTests: XCTestCase {
         let snap = try XCTUnwrap(UsageParser.parse(text, now: dec))
         XCTAssertGreaterThan(snap.sevenDay!.resetsAt, dec.timeIntervalSince1970)
     }
+
+    /// `claude` adds the year once the reset falls in the next calendar year.
+    func testParsesResetWithYear() throws {
+        let dec = Date(timeIntervalSince1970: 1_798_442_297) // 2026-12-28
+        let text = """
+        Current session: 4% used · resets Jan 1, 2027 at 2:40pm (Europe/Istanbul)
+        Current week (all models): 18% used · day 2 of 7 · resets Jan 2, 2027 at 11pm (Europe/Istanbul)
+        """
+        let snap = try XCTUnwrap(UsageParser.parse(text, now: dec))
+        XCTAssertEqual(snap.sevenDay?.percent, 18)
+        XCTAssertEqual(snap.sevenDay?.resetsAt, 1_798_920_000) // Jan 2 2027 23:00 Istanbul
+        XCTAssertEqual(snap.fiveHour?.percent, 4)
+        XCTAssertEqual(snap.fiveHour?.resetsAt, 1_798_803_600) // Jan 1 2027 14:40 Istanbul
+    }
 }
